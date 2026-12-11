@@ -17,7 +17,25 @@
     const NAMA_SUPER_ADMIN_LAMA = 'Arif Setiawan';
     const NIP_SUPER_ADMIN = '19930124 202421 1 008';
 
-    function panggilAPI(action, payload = {}) {
+function panggilAPI(action, payload = {}) {
+      const dataKirim = Object.assign({ action }, payload || {});
+      const jsonBody = JSON.stringify(dataKirim);
+
+      // Jika data besar (mengandung file PDF, TTD, stempel, atau background sertifikat), kirim via POST
+      if (jsonBody.length > 1800) {
+        return fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: jsonBody
+        })
+          .then((res) => res.json())
+          .catch((err) => ({
+            status: 'error',
+            message: 'Gagal mengunggah data besar ke server (' + err.message + '). Pastikan ukuran file tidak terlalu besar dan izin Drive sudah aktif.'
+          }));
+      }
+
+      // Untuk data ringan, tetap gunakan JSONP agar cepat
       return new Promise((resolve) => {
         const cbName = 'cb_ras_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
         const script = document.createElement('script');
