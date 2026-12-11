@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumah Agus Salim — KKG Gugus H. Agus Salim Sekbin VI Bumiayu</title>
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="apple-touch-icon" href="./logo.png">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbykuC2pwO6QlejJJXRRwB-4mpUWGp_B3eeL4K8WKZKUv0W18nXgSv97kkZCl08qjJVc/exec';
+
+    const LINK_Sagas_AGUS_SALIM = 'TEMPEL_LINK_Sagas_AGUS_SALIM_DI_SINI';
+    const LINK_SERTIFIKAT_KKG      = 'TEMPEL_LINK_SERTIFIKAT_KKG_DI_SINI';
+
+    const LINK_YOUTUBE_KKG   = 'TEMPEL_LINK_YOUTUBE_KKG_DI_SINI';
+    const LINK_INSTAGRAM_KKG = 'TEMPEL_LINK_INSTAGRAM_KKG_DI_SINI';
+    const LINK_FACEBOOK_KKG  = 'TEMPEL_LINK_FACEBOOK_KKG_DI_SINI';
+    const LINK_TIKTOK_KKG    = 'TEMPEL_LINK_TIKTOK_KKG_DI_SINI';
+
+    const NAMA_SUPER_ADMIN = 'Arif Setiawan, M.Pd.';
+    const NAMA_SUPER_ADMIN_LAMA = 'Arif Setiawan';
+
+    function panggilAPI(action, payload = {}) {
+      return new Promise((resolve) => {
+        const cbName = 'cb_ras_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+        const script = document.createElement('script');
+        let selesai = false;
+
+        const timer = setTimeout(() => {
+          if (selesai) return;
+          selesai = true;
+          bersihkan();
+          resolve({
+            status: 'error',
+            message: 'Koneksi ke server terlalu lama (timeout). Pastikan Web App Apps Script sudah di-deploy ke "New version" dan akses "Anyone".'
+          });
+        }, 20000);
+
+        function bersihkan() {
+          clearTimeout(timer);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function(data) {
+          if (selesai) return;
+          selesai = true;
+          bersihkan();
+          resolve(data || { status: 'error', message: 'Respon kosong dari server.' });
+        };
+
+        const params = new URLSearchParams({ action, callback: cbName });
+        Object.keys(payload || {}).forEach((k) => {
+          const val = payload[k];
+          if (val !== undefined && val !== null) {
+            params.append(k, typeof val === 'object' ? JSON.stringify(val) : String(val));
+          }
+        });
+
+        script.onerror = function() {
+          if (selesai) return;
+          selesai = true;
+          bersihkan();
+          resolve({
+            status: 'error',
+            message: 'Gagal memuat respon dari Apps Script. Periksa URL atau pengaturan akses "Anyone".'
+          });
+        };
+
+        script.src = API_URL + '?' + params.toString();
+        document.body.appendChild(script);
+      });
+    }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #e2e8f0; padding: 14px; max-width: 440px; margin: auto; color: #1e293b; }
+    .box { background: white; padding: 22px; border-radius: 16px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); margin-top: 10px; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+      color: white;
+      padding: 20px 16px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+    }
+    .hero-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      object-fit: cover;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+    .hero-title { font-size: 21px; font-weight: 800; letter-spacing: 0.5px; margin: 0; }
+    .hero-sub { font-size: 11px; color: #e0f2fe; margin: 4px 0 8px 0; font-weight: 500; }
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .hero-kec { font-size: 11px; color: #bae6fd; margin-top: 5px; }
+
+    .dev-footer {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      text-align: center;
+      font-size: 11px;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .dev-footer strong { color: #1e3a8a; }
+
+    .tabs { display: flex; margin-bottom: 16px; border-bottom: 2px solid #e2e8f0; }
+    .tab { flex: 1; text-align: center; padding: 10px; cursor: pointer; font-weight: bold; color: #64748b; font-size: 13px; }
+    .tab.aktif { color: #2563eb; border-bottom: 2px solid #2563eb; }
+    input, select, textarea, button { width: 100%; padding: 12px; margin: 7px 0; box-sizing: border-box; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; font-family: inherit; }
+    input:read-only { background: #f1f5f9; color: #64748b; }
+    button { background: #2563eb; color: white; border: none; font-weight: bold; cursor: pointer; }
+    button:disabled { background: #94a3b8; }
+    .hidden { display: none !important; }
+    .info { font-size: 13px; color: #dc2626; margin-top: 8px; text-align: center; min-height: 18px; }
+
+    .menu-card {
+      display: flex; align-items: center; gap: 14px;
+      background: #eff6ff; border: 1px solid #93c5fd;
+      padding: 15px; border-radius: 12px; margin: 11px 0;
+      cursor: pointer; transition: 0.2s;
+    }
+    .menu-card:hover { background: #dbeafe; }
+    .menu-card.hadir-card { background: #ecfdf5; border-color: #6ee7b7; }
+    .menu-card.sertifikat-card { background: #fffbeb; border-color: #fcd34d; }
+    .menu-card.karya-card { background: #f5f3ff; border-color: #c4b5fd; }
+    .menu-card.sosmed-card { background: #fdf2f8; border-color: #f9a8d4; }
+    .menu-card.keuangan-card { background: #f0fdf4; border-color: #86efac; }
+    .menu-card.bulanan-card { background: #eff6ff; border-color: #60a5fa; }
+    .menu-card.tabungan-card { background: #fff7ed; border-color: #fdba74; }
+    .menu-card.admin-card { background: #fef3c7; border-color: #f59e0b; }
+
+    .menu-icon { font-size: 26px; }
+    .menu-title { font-weight: bold; font-size: 15px; color: #0f172a; }
+    .menu-desc { font-size: 12px; color: #475569; margin-top: 3px; }
+    .badge-role-tag { display: inline-block; font-size: 10px; padding: 3px 8px; border-radius: 5px; font-weight: bold; margin-top: 4px; color: white; }
+    .badge-admin-menu { display: inline-block; background: #fef08a; color: #854d0e; border: 1px solid #facc15; font-size: 10px; padding: 2px 7px; border-radius: 6px; font-weight: 700; margin-top: 4px; }
+
+    .btn-kembali { background: #64748b; margin-top: 16px; margin-bottom: 0; padding: 10px; font-size: 13px; }
+    .btn-mini { width: auto; padding: 5px 10px; font-size: 11px; margin: 0; }
+    .list-item { border-bottom: 1px solid #e2e8f0; padding: 10px 0; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .card-info { background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; }
+    .karya-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .label-input { font-size: 12px; font-weight: bold; color: #475569; margin: 8px 0 2px 0; display: block; }
+
+    .ringkasan-kas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .kas-box { padding: 10px 6px; border-radius: 10px; text-align: center; border: 1px solid #cbd5e1; }
+    .kas-box .kas-label { font-size: 10px; font-weight: 700; color: #475569; }
+    .kas-box .kas-nilai { font-size: 12px; font-weight: 800; margin-top: 3px; }
+
+    .admin-menu-grid { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 16px 0; }
+    .admin-menu-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1e3a8a;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .admin-menu-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .admin-menu-heading { font-size: 13px; font-weight: 800; color: #0f172a; }
+    .admin-menu-assign { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+    .admin-menu-assign select { flex: 1; padding: 7px 8px; margin: 0; font-size: 12px; }
+    .admin-menu-assign button { width: auto; padding: 7px 11px; margin: 0; font-size: 11px; background: #1e3a8a; }
+
+    .btn-lonceng {
+      position: relative;
+      width: auto;
+      padding: 6px 10px;
+      margin: 0;
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    .badge-lonceng {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #dc2626;
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      line-height: 17px;
+      text-align: center;
+      border-radius: 999px;
+      padding: 0 4px;
+    }
+    .notif-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0284c7;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .notif-card.unread {
+      background: #eff6ff;
+      border-left-color: #dc2626;
+    }
+
+    .blok-ttd-wrapper {
+      position: relative;
+      height: 64px;
+      margin: 4px auto 2px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .img-ttd-resmi {
+      max-height: 60px;
+      max-width: 140px;
+      object-fit: contain;
+      position: relative;
+      z-index: 2;
+    }
+    .img-stempel-resmi {
+      max-height: 68px;
+      max-width: 68px;
+      object-fit: contain;
+      position: absolute;
+      left: 16px;
+      top: -4px;
+      opacity: 0.85;
+      transform: rotate(-8deg);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .tabel-laporan { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11px; background: white; }
+    .tabel-laporan th { background: #1e3a8a; color: white; border: 1px solid #0f172a; padding: 6px 4px; text-align: left; }
+    .tabel-laporan td { border: 1px solid #334155; padding: 5px 4px; vertical-align: top; color: #0f172a; }
+    .tabel-laporan tr:nth-child(even) td { background: #f8fafc; }
+
+    @media print {
+      body { background: white; padding: 0; max-width: 100%; }
+      body * { visibility: hidden; }
+      #area-cetak-laporan, #area-cetak-laporan * { visibility: visible; }
+      #area-cetak-laporan { position: absolute; left: 0; top: 0; width: 100%; background: white; color: black; padding: 12px; border: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HALAMAN LOGIN & BUAT AKUN -->
+  <div id="halaman-auth" class="box">
+    <div class="hero-banner">
+      <img src="./logo.png" alt="Logo Rumah Agus Salim" class="hero-logo" onerror="this.style.display='none'">
+      <h1 class="hero-title">RUMAH AGUS SALIM</h1>
+      <div class="hero-sub">Pusat Informasi, Edukasi, Inovasi, dan Transparansi</div>
+      <div class="hero-pill">KKG GUGUS H. AGUS SALIM SEKBIN VI</div>
+      <div class="hero-kec">Kecamatan Bumiayu • Kabupaten Brebes</div>
+    </div>
+
+    <div class="tabs">
+      <div id="tab-masuk" class="tab aktif" onclick="gantiMenuAuth('masuk')">Masuk</div>
+      <div id="tab-daftar" class="tab" onclick="gantiMenuAuth('daftar')">Buat Akun</div>
+    </div>
+
+    <div id="form-masuk">
+      <input type="text" id="login-nama" placeholder="Nama Lengkap (Sesuai Pendaftaran)">
+      <input type="password" id="login-pass" placeholder="Password Pribadi Anda">
+      <button id="btn-login" type="button" onclick="klikMasuk()">Masuk Aplikasi</button>
+    </div>
+
+    <div id="form-daftar" class="hidden">
+      <label class="label-input">Jabatan:</label>
+      <select id="daftar-jabatan">
+        <option value="Guru">👩‍🏫 Jabatan: Guru</option>
+        <option value="Kepala Sekolah">🏫 Jabatan: Kepala Sekolah</option>
+        <option value="Pengawas">📋 Jabatan: Pengawas</option>
+      </select>
+      <label class="label-input">Nama Lengkap beserta Gelar:</label>
+      <input type="text" id="daftar-nama" placeholder="Nama Lengkap beserta Gelar">
+      <label class="label-input">NIP:</label>
+      <input type="text" id="daftar-nip" placeholder="Nomor Induk Pegawai (Misal: 19900101...)">
+      <label class="label-input">Asal Sekolah / Instansi:</label>
+      <input type="text" id="daftar-instansi" placeholder="Asal Sekolah / Korwilcam (Misal: SDN Pruwatan 02)">
+      <label class="label-input">Password Pribadi:</label>
+      <input type="password" id="daftar-pass" placeholder="Buat Password Pribadi">
+      <label class="label-input">Kode Akses:</label>
+      <input type="password" id="daftar-kode" placeholder="Kode Akses (Guru / Kepsek / Pengawas)">
+      <button id="btn-daftar" type="button" onclick="klikDaftar()">Daftarkan Akun</button>
+    </div>
+
+    <div id="pesan-error" class="info"></div>
+
+    <div class="dev-footer">
+      Pengembang:<br>
+      <strong>Arif Setiawan, M.Pd.</strong><br>
+      NIP. 19930124 202421 1 008
+    </div>
+  </div>
+
+  <!-- 2. PORTAL MENU UTAMA -->
+  <div id="halaman-portal" class="box hidden">
+    <div class="hero-banner" style="padding: 14px 12px; margin-bottom: 14px;">
+      <img src="./logo.png" alt="Logo Rumah Agus Salim" style="width:48px; height:48px; border-radius:12px; margin-bottom:6px; border:1px solid rgba(255,255,255,0.4);" onerror="this.style.display='none'">
+      <div class="hero-title" style="font-size: 18px;">RUMAH AGUS SALIM</div>
+      <div class="hero-sub" style="margin: 2px 0 4px 0;">Pusat Informasi, Edukasi, Inovasi, dan Transparansi</div>
+      <div class="hero-pill" style="font-size: 10px;">KKG GUGUS H. AGUS SALIM SEKBIN VI • KEC. BUMIAYU</div>
+    </div>
+
+    <div style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <div style="font-size:11px; color:#64748b;">Selamat Datang,</div>
+          <div id="nama-user" style="font-weight:bold; font-size:15px; color:#1e3a8a;"></div>
+          <div id="info-nip-user" style="font-size:11px; color:#475569;"></div>
+          <div id="info-instansi-user" style="font-size:11px; color:#475569;"></div>
+          <div id="badge-role"></div>
+          <div id="badge-tugas-menu"></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px; align-items:flex-end;">
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="btn-lonceng" onclick="bukaHalamanNotifikasi()" title="Informasi & Undangan">
+              🔔 <span id="badge-lonceng" class="badge-lonceng hidden">0</span>
+            </button>
+            <button type="button" onclick="keluar()" class="btn-mini" style="background:#dc2626;">Keluar</button>
+          </div>
+          <button type="button" onclick="bukaHalamanUbahAkun()" class="btn-mini" style="background:#0284c7;">✏️ Ubah Nama & Pass</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="menu-super-admin" class="menu-card admin-card hidden" onclick="bukaPanelAdmin()">
+      <div class="menu-icon">🛡️</div>
+      <div>
+        <div class="menu-title">Panel Kontrol Super Admin</div>
+        <div class="menu-desc">Atur admin tiap menu, masuk semua menu, kirim undangan & PDF</div>
+      </div>
+    </div>
+
+    <p style="font-size:13px; color:#475569; margin: 16px 0 8px 0; font-weight: bold;">Pilih Layanan Aplikasi:</p>
+
+    <div class="menu-card hadir-card" onclick="bukaHalamanPresensi()">
+      <div class="menu-icon">👆</div>
+      <div>
+        <div class="menu-title">Presensi Kehadiran KKG</div>
+        <div class="menu-desc">Verifikasi Sidik Jari HP & Lokasi GPS</div>
+      </div>
+    </div>
+
+    <div class="menu-card" onclick="bukaAplikasiTertaut('SAGAS', https://sagascbtbmy.github.io/, 'Sagas')">
+      <div class="menu-icon">💡</div>
+      <div>
+        <div class="menu-title">SAGAS</div>
+        <div class="menu-desc">Aplikasi Sistem Asesmen Gugus Agus Salim</div>
+      </div>
+    </div>
+
+    <div class="menu-card sertifikat-card" onclick="bukaAplikasiTertaut('Sertifikat Kegiatan KKG', LINK_SERTIFIKAT_KKG, 'sertifikat')">
+      <div class="menu-icon">🏅</div>
+      <div>
+        <div class="menu-title">Sertifikat Kegiatan KKG</div>
+        <div class="menu-desc">Unduh & verifikasi e-Sertifikat kegiatan KKG</div>
+      </div>
+    </div>
+
+    <div class="menu-card karya-card" onclick="bukaHalamanKarya()">
+      <div class="menu-icon">📚</div>
+      <div>
+        <div class="menu-title">Kumpulan Karya KKG Gugus H. Agus Salim</div>
+        <div class="menu-desc">Unggah & jelajahi Modul Ajar, Media, PTK & Praktik Baik</div>
+      </div>
+    </div>
+
+    <div class="menu-card sosmed-card" onclick="bukaHalaman('halaman-sosmed')">
+      <div class="menu-icon">📱</div>
+      <div>
+        <div class="menu-title">Social Media KKG Gugus H. Agus Salim</div>
+        <div class="menu-desc">YouTube, Instagram, Facebook & TikTok resmi KKG</div>
+      </div>
+    </div>
+
+    <div class="menu-card keuangan-card" onclick="bukaHalamanKeuangan()">
+      <div class="menu-icon">💰</div>
+      <div>
+        <div class="menu-title">Laporan Keuangan KKG</div>
+        <div class="menu-desc">Debet, kredit bulanan & sisa kas (edit Admin/Super Admin)</div>
+      </div>
+    </div>
+
+    <div class="menu-card bulanan-card" onclick="bukaHalamanKegiatan2026()">
+      <div class="menu-icon">📅</div>
+      <div>
+        <div class="menu-title">Laporan Kegiatan Folder Tahun 2026</div>
+        <div class="menu-desc">Upload Admin/Super Admin • Download semua anggota</div>
+      </div>
+    </div>
+
+    <div class="menu-card tabungan-card" onclick="bukaHalamanTabungan()">
+      <div class="menu-icon">🏦</div>
+      <div>
+        <div class="menu-title">Laporan Tabungan KKG</div>
+        <div class="menu-desc">Tabungan bulanan per nama guru (input Admin/Super Admin)</div>
+      </div>
+    </div>
+
+    <div class="dev-footer">
+      Pengembang: <strong>Arif Setiawan, M.Pd.</strong><br>
+      NIP. 19930124 202421 1 008
+    </div>
+  </div>
+
+  <!-- 3. SUB-HALAMAN: UBAH NAMA AKUN, NIP, INSTANSI & PASSWORD -->
+  <div id="halaman-ubah-akun" class="box hidden">
+    <h3 style="margin-top:0; color:#0284c7;">✏️ Ubah Nama Akun, NIP & Password</h3>
+    <p style="font-size:12px; color:#475569; margin-bottom:10px;">Perbarui nama lengkap beserta gelar, NIP, asal sekolah, atau password pribadi Anda.</p>
+
+    <label class="label-input">Nama Lengkap beserta Gelar:</label>
+    <input type="text" id="edit-nama-akun" placeholder="Nama Lengkap beserta Gelar">
+
+    <label class="label-input">NIP:</label>
+    <input type="text" id="edit-nip-akun" placeholder="Nomor Induk Pegawai">
+
+    <label class="label-input">Asal Sekolah / Instansi:</label>
+    <input type="text" id="edit-instansi-akun" placeholder="Contoh: SDN Pruwatan 02">
+
+    <hr style="border:none; border-top:1px dashed #cbd5e1; margin:14px 0;">
+
+    <label class="label-input">Password Saat Ini (Wajib diisi untuk simpan):</label>
+    <input type="password" id="edit-pass-lama" placeholder="Masukkan password Anda sekarang">
+
+    <label class="label-input">Password Baru (Opsional — kosongkan jika tidak diubah):</label>
+    <input type="password" id="edit-pass-baru" placeholder="Isi password baru (min. 4 karakter)">
+    <input type="password" id="edit-pass-konfirmasi" placeholder="Ulangi password baru">
+
+    <button id="btn-simpan-akun" type="button" onclick="kirimUbahAkun()">💾 Simpan Perubahan Akun</button>
+    <div id="pesan-ubah-akun" class="info"></div>
+
+    <button type="button" class="btn-kembali" onclick="bukaHalaman('halaman-portal')">← Kembali ke Menu Utama</button>
+  </div>
+
+  <!-- 4. SUB-HALAMAN: SOCIAL MEDIA KKG GUGUS H. AGUS SALIM -->
+  <div id="halaman-sosmed" class="box hidden">
+    <h3 style="margin-top:0; color:#be185d;">📱 Social Media KKG Gugus H. Agus Salim</h3>
+    <p style="font-size:12px; color:#475569; margin-bottom:14px;">Ikuti publikasi kegiatan, dokumentasi, dan video pembelajaran resmi KKG Gugus H. Agus Salim Sekbin VI Kecamatan Bumiayu:</p>
+
+    <div class="menu-card" style="background:#fef2f2; border-color:#fca5a5;" onclick="bukaLinkSosmed('YouTube KKG', LINK_YOUTUBE_KKG)">
+      <div class="menu-icon">▶️</div>
+      <div>
+        <div class="menu-title">YouTube KKG Gugus H. Agus Salim</div>
+        <div class="menu-desc">Video dokumentasi kegiatan & karya pembelajaran</div>
+      </div>
+    </div>
+
+    <div class="menu-card" style="background:#fdf2f8; border-color:#f9a8d4;" onclick="bukaLinkSosmed('Instagram KKG', LINK_INSTAGRAM_KKG)">
+      <div class="menu-icon">📸</div>
+      <div>
+        <div class="menu-title">Instagram KKG Gugus H. Agus Salim</div>
+        <div class="menu-desc">Galeri foto & informasi terkini KKG</div>
+      </div>
+    </div>
+
+    <div class="menu-card" style="background:#eff6ff; border-color:#93c5fd;" onclick="bukaLinkSosmed('Facebook KKG', LINK_FACEBOOK_KKG)">
+      <div class="menu-icon">📘</div>
+      <div>
+        <div class="menu-title">Facebook KKG Gugus H. Agus Salim</div>
+        <div class="menu-desc">Halaman komunitas & berita kegiatan</div>
+      </div>
+    </div>
+
+    <div class="menu-card" style="background:#f8fafc; border-color:#cbd5e1;" onclick="bukaLinkSosmed('TikTok KKG', LINK_TIKTOK_KKG)">
+      <div class="menu-icon">🎵</div>
+      <div>
+        <div class="menu-title">TikTok KKG Gugus H. Agus Salim</div>
+        <div class="menu-desc">Video pendek praktik baik & keseruan KKG</div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-kembali" onclick="bukaHalaman('halaman-portal')">← Kembali ke Menu Utama</button>
+  </div>
+
+  <!-- 5. SUB-HALAMAN: KUMPULAN KARYA KKG GUGUS H. AGUS SALIM -->
+  <div id="halaman-karya" class="box hidden">
+    <h3 style="margin-top:0; color:#5b21b6;">📚 Kumpulan Karya KKG Gugus H. Agus Salim</h3>
+
+    <div class="tabs">
+      <div id="tab-lihat-karya" class="tab aktif" onclick="gantiTabKarya('lihat')">Galeri Karya</div>
+      <div id="tab-unggah-karya" class="tab" onclick="gantiTabKarya('unggah')">+ Unggah Karya</div>
+    </div>
+
+    <div id="konten-lihat-karya">
+      <div id="loading-karya" style="font-size:13px; color:#2563eb; text-align:center;">Memuat daftar karya...</div>
+      <div id="daftar-karya-wadah"></div>
+    </div>
+
+    <div id="konten-unggah-karya" class="hidden">
+      <input type="text" id="karya-judul" placeholder="Judul Karya (Misal: Modul Ajar IPAS Kelas 4)">
+      <select id="karya-kategori">
+        <option value="Modul Ajar / RPP">📄 Modul Ajar / Perangkat Ajar</option>
+        <option value="Media Pembelajaran">🎨 Media Pembelajaran Interaktif</option>
+        <option value="Video Praktik Baik">🎬 Video Praktik Baik</option>
+        <option value="PTK / Karya Tulis">📖 PTK / Artikel Ilmiah</option>
+        <option value="Lainnya">📁 Karya Inovatif Lainnya</option>
+      </select>
+      <textarea id="karya-deskripsi" rows="2" placeholder="Deskripsi singkat tentang karya Anda..."></textarea>
+      <input type="text" id="karya-link" placeholder="Tempel Link Google Drive / YouTube / Canva">
+
+      <button id="btn-kirim-karya" type="button" style="background:#7c3aed;" onclick="prosesKirimKarya()">🚀 Terbitkan Karya</button>
+      <div id="pesan-karya" class="info"></div>
+    </div>
+
+    <button type="button" class="btn-kembali" onclick="bukaHalaman('halaman-portal')">← Kembali ke Menu Utama</button>
+  </div>
+
+  <!-- 6. SUB-HALAMAN: PRESENSI SIDIK JARI + GPS -->
+  <div id="halaman-presensi" class="box hidden">
+    <h3 style="margin-top:0; color:#047857;">👆 Presensi Kehadiran KKG</h3>
+    <div id="loading-presensi" style="font-size:13px; color:#2563eb; text-align:center;">Memuat info lokasi KKG...</div>
+
+    <div id="konten-presensi" class="hidden">
+      <div class="card-info">
+        <div><strong>Status Sesi:</strong> <span id="info-sesi-status" style="font-weight:bold;"></span></div>
+        <div style="margin-top:4px;"><strong>Lokasi KKG:</strong> <span id="info-sesi-tempat"></span></div>
+        <div style="margin-top:4px;"><strong>Radius Maksimal:</strong> <span id="info-sesi-radius"></span> meter</div>
+      </div>
+
+      <button id="btn-mulai-fingerprint" type="button" style="background:#059669; font-size:14px; padding:14px;" onclick="mulaiVerifikasiSidikJari()">
+        👆 Scan Sidik Jari & Kirim Kehadiran
+      </button>
+
+      <div id="pesan-presensi" class="info" style="font-weight:bold;"></div>
+
+      <div id="panel-kelola-presensi" class="hidden" style="background:#fffbeb; border:1px solid #fcd34d; padding:12px; border-radius:10px; margin-top:14px;">
+        <h4 style="margin:0 0 8px 0; font-size:13px; color:#92400e;">📍 Panel Admin Menu: Atur Lokasi & Status Sesi</h4>
+        <select id="admin-sesi-status">
+          <option value="BUKA">BUKA (Izinkan Presensi)</option>
+          <option value="TUTUP">TUTUP (Sesi Selesai)</option>
+        </select>
+        <input type="text" id="admin-sesi-tempat" placeholder="Nama Tempat (Misal: SDN Pruwatan 02)">
+        <input type="number" id="admin-sesi-radius" placeholder="Radius Toleransi Meter (Misal: 100)" value="100">
+        <div style="font-size:11px; color:#78350f; margin:4px 0;">
+          Koordinat Tersimpan: <span id="admin-koordinat-teks">-</span>
+        </div>
+        <button id="btn-ambil-gps-admin" type="button" style="background:#d97706; margin-top:6px;" onclick="simpanLokasiAdminDariHP()">
+          📡 Gunakan Titik GPS HP Saya & Simpan
+        </button>
+      </div>
+
+      <h4 style="margin: 18px 0 6px 0; font-size:13px;">✅ Daftar Hadir Hari Ini:</h4>
+      <div id="list-hadir-hari-ini" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0; max-height:220px; overflow-y:auto;"></div>
+    </div>
+
+    <button type="button" class="btn-kembali" onclick="bukaHalaman('halaman-portal')">← Kembali ke Menu Utama</button>
+  </div>
+
+  <!-- 7. SUB-HALAMAN: PANEL SUPER ADMIN -->
+  <div id="halaman-admin" class="box hidden">
+    <h3 style="margin-top:0; color:#b45309;">🛡️ Panel Kontrol Super Admin</h3>
+    <p style="font-size:12px; color:#475569; margin:-6px 0 12px 0;">Akses penuh semua menu, pengaturan penanggung jawab admin tiap menu, siaran lonceng, dan rekap PDF.</p>
+    <div id="loading-admin" style="font-size:13px; color:#2563eb; text-align:center;">Memuat data pemantauan...</div>
+
+    <div id="konten-admin" class="hidden">
+      <div style="background:#fefce8; border:1px solid #facc15; padding:12px; border-radius:12px; margin-bottom:14px;">
+        <h4 style="margin:0 0 4px 0; font-size:13px; color:#854d0e;">🎛️ Kontrol Menu & Penunjukan Admin Per Menu</h4>
+        <div style="font-size:11px; color:#713f12; margin-bottom:8px;">Pilih penanggung jawab admin untuk tiap menu dan masuk ke menu mana saja kapan saja.</div>
+        <div id="daftar-kartu-admin-menu" class="admin-menu-grid"></div>
+      </div>
+
+      <div id="panel-kirim-lonceng-admin" style="background:#f0fdf4; border:1px solid #86efac; padding:12px; border-radius:10px; margin-bottom:14px;">
+        <h4 style="margin:0 0 8px 0; font-size:13px; color:#166534;">🔔 Kirim Undangan / Informasi (Muncul di Lonceng)</h4>
+        <select id="notif-kategori">
+          <option value="Undangan Kegiatan">📩 Undangan Kegiatan KKG</option>
+          <option value="Informasi Penting">📢 Informasi / Pengumuman</option>
+          <option value="Agenda / Jadwal">🗓️ Agenda / Jadwal KKG</option>
+        </select>
+        <input type="text" id="notif-judul" placeholder="Judul (Misal: Undangan Pertemuan KKG)">
+        <input type="text" id="notif-tanggal" placeholder="Hari, Tanggal & Jam (Misal: Kamis, 17 Des 2026 • 08.00)">
+        <input type="text" id="notif-lokasi" placeholder="Tempat / Tautan (Misal: SDN Pruwatan 02)">
+        <textarea id="notif-pesan" rows="2" placeholder="Isi undangan atau informasi untuk anggota..."></textarea>
+        <button id="btn-kirim-notif" type="button" style="background:#16a34a;" onclick="kirimNotifikasiAdmin()">📢 Terbitkan ke Lonceng Anggota</button>
+        <div id="pesan-notif-admin" class="info"></div>
+      </div>
+
+      <div style="background:#eff6ff; border:1px solid #93c5fd; padding:12px; border-radius:10px; margin-bottom:14px;">
+        <h4 style="margin:0 0 6px 0; font-size:13px; color:#1e3a8a;">📄 Cetak & Unduh Laporan PDF</h4>
+        <select id="filter-tanggal-hadir" onchange="renderTabelLaporanHadir()" style="margin-bottom:8px; font-size:13px;">
+          <option value="HARI_INI">Tampilkan: Kehadiran Hari Ini</option>
+          <option value="SEMUA">Tampilkan: Semua Riwayat Kehadiran</option>
+        </select>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-download-pdf" type="button" style="background:#dc2626; flex:2; font-size:13px;" onclick="unduhLaporanPDF('area-cetak-laporan', 'Daftar_Hadir_KKG_Agus_Salim')">
+            💾 Simpan PDF Daftar Hadir
+          </button>
+          <button type="button" style="background:#0f172a; flex:1; font-size:13px;" onclick="window.print()">
+            🖨️ Print
+          </button>
+        </div>
+      </div>
+
+      <div id="area-cetak-laporan" style="background:white; padding:14px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:16px;">
+        <div style="text-align:center; border-bottom:3px double #0f172a; padding-bottom:8px; margin-bottom:10px;">
+          <div style="font-size:11px; font-weight:bold; color:#334155;">KELOMPOK KERJA GURU (KKG) GUGUS H. AGUS SALIM</div>
+          <strong style="font-size:14px; color:#0f172a;">DAFTAR HADIR PESERTA KEGIATAN</strong><br>
+          <span style="font-size:11px; color:#334155;">SEKBIN VI KECAMATAN BUMIAYU • KABUPATEN BREBES</span><br>
+          <div id="cetak-sub-info" style="font-size:10px; color:#475569; margin-top:4px;"></div>
+        </div>
+        <div id="rekap-hadir-admin"></div>
+        <div id="ttd-cetak-laporan" style="margin-top:18px; display:flex; justify-content:flex-end; font-size:11px; color:#0f172a;">
+          <div style="text-align:center; width:210px;">
+            <div>Bumiayu, <span id="cetak-tanggal-ttd"></span></div>
+            <div>Ketua / Admin KKG,</div>
+            <div class="blok-ttd-wrapper">
+              <img src="./stempel.png" alt="Stempel KKG" class="img-stempel-resmi" onerror="this.style.display='none'">
+              <img src="./ttd.png" alt="Tanda Tangan" class="img-ttd-resmi" onerror="this.style.display='none'">
+            </div>
+            <strong style="text-decoration:underline;">Arif Setiawan, M.Pd.</strong><br>
+            <span>NIP. ISI_NIP_ANDA</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin: 14px 0 6px 0;">
+        <h4 style="margin:0; font-size:13px;">👥 Daftar Pengguna Terdaftar:</h4>
+        <button type="button" class="btn-mini" style="background:#dc2626;" onclick="unduhLaporanPDF('wadah-pdf-anggota', 'Daftar_Anggota_KKG_Agus_Salim')">
+          💾 PDF Anggota
+        </button>
+      </div>
+      <div id="wadah-pdf-anggota" style="background:white; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+        <div id="daftar-guru-admin"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin: 16px 0 6px 0;">
+        <h4 style="margin:0; font-size:13px;">📊 15 Aktivitas Terbaru:</h4>
+        <button type="button" class="btn-mini" style="background:#dc2626;" onclick="unduhLaporanPDF('wadah-pdf-log', 'Log_Aktivitas_Rumah_Agus_Salim')">
+          💾 PDF Log
+        </button>
+      </div>
+      <div id="wadah-pdf-log" style="background:white; padding:10px; border-radius:8px; border:1px solid #e2e8f0; max-height:220px; overflow-y:auto;">
+        <div id="daftar-log-admin"></div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-kembali" onclick="bukaHalaman('halaman-portal')">← Kembali ke Menu Utama</button>
+  </div>
+
+  <!-- 8. SUB-HALAMAN: LONCENG INFORMASI & UNDANGAN -->
+  <div id="halaman-notifikasi" class="box hidden">
+    <h3 style="margin-top:0; color:#1e3a8a;">🔔 Informasi & Undangan KKG</h3>
+    <div id="loading-notif" style="font-size:13px; color:#2563eb; text-align:center;">Memuat informasi & undangan...</div>
+    <div id="daftar-notif-wadah"></div>
+
+    <button type="button" class="btn-kembali" onclick="bukaHalaman('halaman-portal')">← Kembali ke Menu Utama</button>
+  </div>
+
+  <!-- 9. SUB-HALAMAN: LAPORAN KEUANGAN KKG -->
+  <div id="halaman-keuangan" class="box hidden">
+    <h3 style="margin-top:0; color:#15803d;">💰 Laporan Keuangan KKG</h3>
+    <p style="font-size:12px; color:#475569; margin:-6px 0 12px 0;">Rekap debet, kredit setiap bulan & sisa kas. Dapat dilihat Guru, Kepala Sekolah & Pengawas.</p>
+    <div id="loading-keuangan" style="font-size:13px; color:#2563eb; text-align:center;">Memuat laporan keuangan...</div>
+
+    <div id="konten-keuangan" class="hidden">
+      <div class="ringkasan-kas-grid">
+        <div class="kas-box" style="background:#f0fdf4; border-color:#86efac;">
+          <div class="kas-label">Total Debet</div>
+          <div id="kas-total-debet" class="kas-nilai" style="color:#15803d;">Rp 0</div>
+        </div>
+        <div class="kas-box" style="background:#fef2f2; border-color:#fca5a5;">
+          <div class="kas-label">Total Kredit</div>
+          <div id="kas-total-kredit" class="kas-nilai" style="color:#dc2626;">Rp 0</div>
+        </div>
+        <div class="kas-box" style="background:#eff6ff; border-color:#93c5fd;">
+          <div class="kas-label">Sisa Kas</div>
+          <div id="kas-sisa-saldo" class="kas-nilai" style="color:#1e3a8a;">Rp 0</div>
+        </div>
+      </div>
+
+      <div id="panel-kelola-keuangan" class="hidden" style="background:#f0fdf4; border:1px solid #86efac; padding:12px; border-radius:10px; margin-bottom:14px;">
+        <h4 id="judul-form-keuangan" style="margin:0 0 8px 0; font-size:13px; color:#166534;">✏️ Tambah / Edit Transaksi Keuangan</h4>
+        <input type="hidden" id="keuangan-id-edit" value="">
+        <label class="label-input">Bulan:</label>
+        <select id="keuangan-bulan">
+          <option value="Januari 2026">Januari 2026</option>
+          <option value="Februari 2026">Februari 2026</option>
+          <option value="Maret 2026">Maret 2026</option>
+          <option value="April 2026">April 2026</option>
+          <option value="Mei 2026">Mei 2026</option>
+          <option value="Juni 2026">Juni 2026</option>
+          <option value="Juli 2026">Juli 2026</option>
+          <option value="Agustus 2026">Agustus 2026</option>
+          <option value="September 2026">September 2026</option>
+          <option value="Oktober 2026">Oktober 2026</option>
+          <option value="November 2026">November 2026</option>
+          <option value="Desember 2026">Desember 2026</option>
+        </select>
+        <label class="label-input">Jenis Transaksi:</label>
+        <select id="keuangan-jenis">
+          <option value="Debet">Debet (Pemasukan Kas)</option>
+          <option value="Kredit">Kredit (Pengeluaran Kas)</option>
+        </select>
+        <input type="text" id="keuangan-tanggal" placeholder="Tanggal (Misal: 11/12/2026)">
+        <input type="text" id="keuangan-uraian" placeholder="Uraian Transaksi (Misal: Iuran Kas / Konsumsi)">
+        <input type="number" id="keuangan-nominal" placeholder="Nominal Rupiah (Misal: 250000)">
+        <div style="display:flex; gap:8px;">
+          <button id="btn-simpan-keuangan" type="button" style="background:#15803d; flex:2;" onclick="simpanKeuangan()">💾 Simpan Transaksi</button>
+          <button type="button" style="background:#64748b; flex:1;" onclick="resetFormKeuangan()">Batal</button>
+        </div>
+        <div id="pesan-keuangan" class="info"></div>
+      </div>
+
+      <h4 style="margin:12px 0 6px 0; font-size:13px;">📊 Rekap Debet, Kredit & Sisa Kas Per Bulan:</h4>
+      <div id="rekap-keuangan-bulanan"></div>
+
+      <h4 style="margin:16px 0 6px 0; font-size:13px;">📋 Rincian Transaksi:</h4>
+      <div id="daftar-transaksi-keuangan"></div>
+    </div>
+
+    <button type="button" class="btn-kembali" onclick="bukaHalaman('halaman-portal')">← Kembali ke Menu Utama</button>
+  </div>
+
+  <!-- 10. SUB-HALAMAN: LAPORAN KEGIATAN BERDASARKAN FOLDER TAHUN 2026 -->
+  <div id="halaman-kegiatan-2026" class="box hidden">
+    <h3 style="margin-top:0; color:#1e3a8a;">📅 Laporan Kegiatan — Folder Tahun 2026</h3>
+    <p style="font-size:12px; color:#475569; margin:-6px 0 12px 0;">Arsip laporan kegiatan folder <strong>2026</strong>. Upload oleh Admin/Super Admin • Download untuk semua anggota.</p>
+    <div id="loading-kegiatan-2026" style="font-size:13px; color:#2563eb; text-align:center;">Memuat laporan kegiatan 2026...</div>
+
+    <div id="konten-kegiatan-2026" class="hidden">
+      <div id="panel-upload-kegiatan-2026" class="hidden" style="background:#eff6ff; border:1px solid #93c5fd; padding:12px; border-radius:10px; margin-bottom:14px;">
+        <h4 style="margin:0 0 8px 0; font-size:13px; color:#1e3a8a;">⬆️ Upload Laporan Kegiatan (Folder 2026)</h4>
+        <select id="keg26-bulan">
+          <option value="Januari 2026">Januari 2026</option>
+          <option value="Februari 2026">Februari 2026</option>
+          <option value="Maret 2026">Maret 2026</option>
+          <option value="April 2026">April 2026</option>
+          <option value="Mei 2026">Mei 2026</option>
+          <option value="Juni 2026">Juni 2026</option>
+          <option value="Juli 2026">Juli 2026</option>
+          <option value="Agustus 2026">Agustus 2026</option>
+          <option value="September 2026">September 2026</option>
+          <option value="Oktober 2026">Oktober 2026</option>
+          <option value="November 2026">November 2026</option>
+          <option value="Desember 2026">Desember 2026</option>
+        </select>
+        <input type="text" id="keg26-judul" placeholder="Judul Laporan Kegiatan 2026">
+        <textarea id="keg26-keterangan" rows="2" placeholder="Ringkasan / catatan kegiatan..."></textarea>
+        <input type="text" id="keg26-link" placeholder="Tautan Google Drive / Dokumen (Opsional jika pilih file)">
+        <label class="label-input">Pilih File Dokumen / PDF (Opsional):</label>
+        <input type="file" id="keg26-file">
+        <button id="btn-upload-keg26" type="button" style="background:#1e3a8a;" onclick="prosesUploadKegiatan2026()">📤 Upload ke Folder 2026</button>
+        <div id="pesan-keg26" class="info"></div>
+      </div>
+
+      <h4 style="margin:10px 0 6px 0; font-size:13px;">📂 Dokumen Kegiatan Folder 2026 (Semua Anggota):</h4>
+      <div id="daftar-kegiatan-2026"></div>
+    </div>
+
+    <button type="button" class="btn-kembali" onclick="bukaHalaman('halaman-portal')">← Kembali ke Menu Utama</button>
+  </div>
+
+  <!-- 11. SUB-HALAMAN: LAPORAN TABUNGAN KKG BULANAN PER NAMA GURU -->
+  <div id="halaman-tabungan" class="box hidden">
+    <h3 style="margin-top:0; color:#c2410c;">🏦 Laporan Tabungan KKG</h3>
+    <p style="font-size:12px; color:#475569; margin:-6px 0 12px 0;">Catatan tabungan bulanan berdasarkan nama guru masing-masing.</p>
+    <div id="loading-tabungan" style="font-size:13px; color:#2563eb; text-align:center;">Memuat data tabungan KKG...</div>
+
+    <div id="konten-tabungan" class="hidden">
+      <div class="card-info" style="background:#fff7ed; border-color:#fdba74;">
+        <strong>Total Seluruh Tabungan KKG:</strong> <span id="total-semua-tabungan" style="font-weight:800; color:#c2410c;">Rp 0</span>
+      </div>
+
+      <div id="panel-input-tabungan" class="hidden" style="background:#fff7ed; border:1px solid #fdba74; padding:12px; border-radius:10px; margin-bottom:14px;">
+        <h4 style="margin:0 0 8px 0; font-size:13px; color:#9a3412;">➕ Input Tabungan Bulanan Guru</h4>
+        <label class="label-input">Nama Guru:</label>
+        <select id="tabungan-nama-guru"></select>
+        <label class="label-input">Bulan:</label>
+        <select id="tabungan-bulan">
+          <option value="Januari 2026">Januari 2026</option>
+          <option value="Februari 2026">Februari 2026</option>
+          <option value="Maret 2026">Maret 2026</option>
+          <option value="April 2026">April 2026</option>
+          <option value="Mei 2026">Mei 2026</option>
+          <option value="Juni 2026">Juni 2026</option>
+          <option value="Juli 2026">Juli 2026</option>
+          <option value="Agustus 2026">Agustus 2026</option>
+          <option value="September 2026">September 2026</option>
+          <option value="Oktober 2026">Oktober 2026</option>
+          <option value="November 2026">November 2026</option>
+          <option value="Desember 2026">Desember 2026</option>
+        </select>
+        <input type="text" id="tabungan-tanggal" placeholder="Tanggal Setor (Misal: 11/12/2026)">
+        <input type="number" id="tabungan-nominal" placeholder="Nominal Tabungan (Misal: 50000)">
+        <input type="text" id="tabungan-keterangan" placeholder="Keterangan (Misal: Tabungan Bulan Desember)">
+        <button id="btn-simpan-tabungan" type="button" style="background:#ea580c;" onclick="simpanTabungan()">💾 Simpan Tabungan Guru</button>
+        <div id="pesan-tabungan" class="info"></div>
+      </div>
+
+      <h4 style="margin:12px 0 6px 0; font-size:13px;">👤 Rekap Saldo Tabungan Per Guru:</h4>
+      <div id="rekap-tabungan-guru"></div>
+
+      <h4 style="margin:16px 0 6px 0; font-size:13px;">🧾 Riwayat Setoran Bulanan:</h4>
+      <div id="daftar-riwayat-tabungan"></div>
+    </div>
+
+    <button type="button" class="btn-kembali" onclick="bukaHalaman('halaman-portal')">← Kembali ke Menu Utama</button>
+  </div>
+
+  <script>
+    let statusVerifikasiSidikJari = '';
+    let dataRekapHadirGlobal = [];
+    let dataLokasiCfgGlobal = {};
+    let tanggalHariIniGlobal = '';
+    let daftarGuruGlobal = [];
+    let petaAdminMenuGlobal = {};
+    let daftarTransaksiKeuanganGlobal = [];
+
+    const KATALOG_MENU = [
+      { key: 'presensi', label: 'Presensi Kehadiran KKG', icon: '👆', desc: 'Atur lokasi GPS, buka/tutup sesi & rekap hadir' },
+      { key: 'lonceng', label: 'Lonceng Info & Undangan', icon: '🔔', desc: 'Terbitkan undangan kegiatan & pengumuman' },
+      { key: 'Sagas', label: 'Sagas Agus Salim', icon: '💡', desc: 'Atur admin & akses aplikasi Sagas Agus Salim' },
+      { key: 'sertifikat', label: 'Sertifikat Kegiatan KKG', icon: '🏅', desc: 'Akses & kelola tautan e-Sertifikat KKG' },
+      { key: 'karya', label: 'Kumpulan Karya KKG', icon: '📚', desc: 'Kelola & kurasi modul ajar, media & PTK' },
+      { key: 'sosmed', label: 'Social Media KKG', icon: '📱', desc: 'Publikasi YouTube, IG, FB & TikTok KKG' },
+      { key: 'keuangan', label: 'Laporan Keuangan KKG', icon: '💰', desc: 'Kelola debet, kredit bulanan & sisa kas' },
+      { key: 'bulanan', label: 'Laporan Kegiatan 2026', icon: '📅', desc: 'Upload & kelola laporan kegiatan folder 2026' },
+      { key: 'tabungan', label: 'Laporan Tabungan KKG', icon: '🏦', desc: 'Input & kelola tabungan bulanan per guru' }
+    ];
+
+    function formatRupiah(angka) {
+      return 'Rp ' + (Number(angka) || 0).toLocaleString('id-ID');
+    }
+
+    function isSuperAdminUser(nama, role) {
+      const n = (nama || '').trim().toLowerCase();
+      return n === NAMA_SUPER_ADMIN.toLowerCase() || n === NAMA_SUPER_ADMIN_LAMA.toLowerCase() || role === 'Super Admin';
+    }
+
+    function simpanMenuTerkelolaLokal(arr) {
+      localStorage.setItem('menu_terkelola_rumah_agus_salim', JSON.stringify(Array.isArray(arr) ? arr : []));
+    }
+
+    function getMenuTerkelolaLokal() {
+      try {
+        const raw = localStorage.getItem('menu_terkelola_rumah_agus_salim');
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function punyaAksesAdminMenu(menuKey) {
+      const nama = localStorage.getItem('sesi_rumah_agus_salim') || '';
+      const role = localStorage.getItem('role_rumah_agus_salim') || '';
+      if (isSuperAdminUser(nama, role)) return true;
+      return getMenuTerkelolaLokal().includes(menuKey);
+    }
+
+    function renderBadgeTugasMenu() {
+      const el = document.getElementById('badge-tugas-menu');
+      if (!el) return;
+      const nama = localStorage.getItem('sesi_rumah_agus_salim') || '';
+      const role = localStorage.getItem('role_rumah_agus_salim') || '';
+      if (isSuperAdminUser(nama, role)) {
+        el.innerHTML = `<span class="badge-admin-menu">⚡ Admin Semua Menu (${KATALOG_MENU.length}/${KATALOG_MENU.length})</span>`;
+        return;
+      }
+      const listKey = getMenuTerkelolaLokal();
+      if (!listKey.length) {
+        el.innerHTML = '';
+        return;
+      }
+      const labelMenu = listKey.map(k => {
+        const found = KATALOG_MENU.find(m => m.key === k);
+        return found ? found.label : k;
+      }).join(', ');
+      el.innerHTML = `<span class="badge-admin-menu">🔑 Admin Menu: ${labelMenu}</span>`;
+    }
+
+    function gantiMenuAuth(menu) {
+      document.getElementById('pesan-error').innerText = '';
+      document.getElementById('tab-masuk').classList.toggle('aktif', menu === 'masuk');
+      document.getElementById('tab-daftar').classList.toggle('aktif', menu === 'daftar');
+      document.getElementById('form-masuk').classList.toggle('hidden', menu !== 'masuk');
+      document.getElementById('form-daftar').classList.toggle('hidden', menu !== 'daftar');
+    }
+
+    async function klikDaftar() {
+      const jabatan = document.getElementById('daftar-jabatan').value;
+      const nama = document.getElementById('daftar-nama').value.trim();
+      const nip = document.getElementById('daftar-nip').value.trim();
+      const instansi = document.getElementById('daftar-instansi').value.trim();
+      const pass = document.getElementById('daftar-pass').value.trim();
+      const kode = document.getElementById('daftar-kode').value.trim();
+      const pesan = document.getElementById('pesan-error');
+      const btn = document.getElementById('btn-daftar');
+
+      pesan.style.color = '#2563eb'; pesan.innerText = 'Mendaftarkan akun...'; btn.disabled = true;
+      const hasil = await panggilAPI('prosesDaftar', { nama, pass, jabatan, instansi, kode, nip });
+      btn.disabled = false;
+      if (hasil && hasil.status === 'success') {
+        pesan.innerText = '';
+        localStorage.setItem('sesi_rumah_agus_salim', hasil.nama);
+        localStorage.setItem('role_rumah_agus_salim', hasil.role);
+        localStorage.setItem('instansi_rumah_agus_salim', hasil.instansi);
+        localStorage.setItem('nip_rumah_agus_salim', hasil.nip || nip || '-');
+        simpanMenuTerkelolaLokal(hasil.menuTerkelola || []);
+        masukKePortal(hasil.nama, hasil.role, hasil.instansi, hasil.nip || nip || '-');
+      } else {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = (hasil && hasil.message) ? hasil.message : 'Gagal mendaftar.';
+      }
+    }
+
+    async function klikMasuk() {
+      const nama = document.getElementById('login-nama').value.trim();
+      const pass = document.getElementById('login-pass').value.trim();
+      const pesan = document.getElementById('pesan-error');
+      const btn = document.getElementById('btn-login');
+
+      if (!nama || !pass) {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = 'Nama lengkap dan password wajib diisi!';
+        return;
+      }
+
+      pesan.style.color = '#2563eb'; pesan.innerText = 'Memeriksa akun...'; btn.disabled = true;
+      const hasil = await panggilAPI('prosesLogin', { nama, pass });
+      btn.disabled = false;
+      if (hasil && hasil.status === 'success') {
+        pesan.innerText = '';
+        localStorage.setItem('sesi_rumah_agus_salim', hasil.nama);
+        localStorage.setItem('role_rumah_agus_salim', hasil.role);
+        localStorage.setItem('instansi_rumah_agus_salim', hasil.instansi);
+        localStorage.setItem('nip_rumah_agus_salim', hasil.nip || '-');
+        simpanMenuTerkelolaLokal(hasil.menuTerkelola || []);
+        masukKePortal(hasil.nama, hasil.role, hasil.instansi, hasil.nip || '-');
+      } else {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = (hasil && hasil.message) ? hasil.message : 'Gagal masuk.';
+      }
+    }
+
+    function masukKePortal(nama, role, instansi, nip = '') {
+      const isSuperAdmin = isSuperAdminUser(nama, role);
+      const namaTampil = isSuperAdmin ? NAMA_SUPER_ADMIN : nama;
+      if (isSuperAdmin && nama !== NAMA_SUPER_ADMIN) {
+        localStorage.setItem('sesi_rumah_agus_salim', NAMA_SUPER_ADMIN);
+      }
+
+      document.getElementById('nama-user').innerText = namaTampil;
+      document.getElementById('info-nip-user').innerText = (nip && nip !== '-') ? 'NIP: ' + nip : '';
+      document.getElementById('info-instansi-user').innerText = instansi || '';
+
+      const elBadge = document.getElementById('badge-role');
+      if (isSuperAdmin) {
+        elBadge.innerHTML = '<span class="badge-role-tag" style="background:#d97706;">🛡️ SUPER ADMIN</span>';
+        document.getElementById('menu-super-admin').classList.remove('hidden');
+      } else if (role === 'Kepala Sekolah') {
+        elBadge.innerHTML = '<span class="badge-role-tag" style="background:#0284c7;">🏫 KEPALA SEKOLAH</span>';
+        document.getElementById('menu-super-admin').classList.add('hidden');
+      } else if (role === 'Pengawas') {
+        elBadge.innerHTML = '<span class="badge-role-tag" style="background:#7c3aed;">📋 PENGAWAS</span>';
+        document.getElementById('menu-super-admin').classList.add('hidden');
+      } else {
+        elBadge.innerHTML = '<span class="badge-role-tag" style="background:#059669;">👩‍🏫 GURU</span>';
+        document.getElementById('menu-super-admin').classList.add('hidden');
+      }
+      renderBadgeTugasMenu();
+      bukaHalaman('halaman-portal');
+      muatBadgeNotifikasi();
+      sinkronHakAksesDariServer(namaTampil);
+    }
+
+    async function sinkronHakAksesDariServer(nama) {
+      if (!nama) return;
+      const res = await panggilAPI('sinkronHakAkses', { nama });
+      if (res.status === 'success') {
+        simpanMenuTerkelolaLokal(res.menuTerkelola || []);
+        renderBadgeTugasMenu();
+      }
+    }
+
+    function bukaHalaman(idHalaman) {
+      [
+        'halaman-auth', 'halaman-portal', 'halaman-ubah-akun', 'halaman-sosmed',
+        'halaman-karya', 'halaman-presensi', 'halaman-admin', 'halaman-notifikasi',
+        'halaman-keuangan', 'halaman-kegiatan-2026', 'halaman-tabungan'
+      ].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(idHalaman).classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    async function muatBadgeNotifikasi() {
+      const nama = localStorage.getItem('sesi_rumah_agus_salim');
+      if (!nama) return;
+      const res = await panggilAPI('ambilNotifikasiKKG', { nama });
+      const badge = document.getElementById('badge-lonceng');
+      if (res.status === 'success' && res.belumDibaca > 0) {
+        badge.innerText = res.belumDibaca > 9 ? '9+' : res.belumDibaca;
+        badge.classList.remove('hidden');
+      } else if (badge) {
+        badge.classList.add('hidden');
+      }
+    }
+
+    async function bukaHalamanNotifikasi() {
+      bukaHalaman('halaman-notifikasi');
+      const nama = localStorage.getItem('sesi_rumah_agus_salim');
+      document.getElementById('loading-notif').classList.remove('hidden');
+      document.getElementById('daftar-notif-wadah').innerHTML = '';
+
+      const res = await panggilAPI('ambilNotifikasiKKG', { nama });
+      document.getElementById('loading-notif').classList.add('hidden');
+
+      const wadah = document.getElementById('daftar-notif-wadah');
+      if (res.status !== 'success' || !res.notifikasi || res.notifikasi.length === 0) {
+        wadah.innerHTML = '<div style="text-align:center; font-size:13px; color:#64748b; padding:16px;">Belum ada undangan atau informasi terbaru.</div>';
+        return;
+      }
+
+      wadah.innerHTML = res.notifikasi.map(n => `
+        <div class="notif-card ${n.unread ? 'unread' : ''}">
+          <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:bold; color:#0284c7;">
+            <span>${n.kategori.toUpperCase()} ${n.unread ? '• BARU' : ''}</span>
+            <span style="color:#64748b;">${n.waktu}</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#0f172a; margin:4px 0;">${n.judul}</div>
+          <div style="font-size:12px; color:#334155; margin-bottom:6px; white-space:pre-line;">${n.pesan}</div>
+          <div style="font-size:11px; color:#475569; border-top:1px dashed #cbd5e1; padding-top:5px;">
+            📅 <strong>Waktu:</strong> ${n.tanggalKegiatan}<br>
+            📍 <strong>Lokasi:</strong> ${n.lokasi}<br>
+            ✍️ <em>Dari: ${n.pengirim}</em>
+          </div>
+        </div>
+      `).join('');
+
+      await panggilAPI('tandaiSemuaNotifDibaca', { nama });
+      muatBadgeNotifikasi();
+    }
+
+    async function kirimNotifikasiAdmin() {
+      const kategori = document.getElementById('notif-kategori').value;
+      const judul = document.getElementById('notif-judul').value.trim();
+      const tanggalKegiatan = document.getElementById('notif-tanggal').value.trim();
+      const lokasi = document.getElementById('notif-lokasi').value.trim();
+      const pesan = document.getElementById('notif-pesan').value.trim();
+      const info = document.getElementById('pesan-notif-admin');
+      const btn = document.getElementById('btn-kirim-notif');
+
+      if (!judul || !pesan) {
+        info.style.color = '#dc2626';
+        info.innerText = 'Judul dan isi pesan wajib diisi!';
+        return;
+      }
+
+      btn.disabled = true;
+      info.style.color = '#16a34a';
+      info.innerText = 'Mengirim ke lonceng anggota...';
+
+      const res = await panggilAPI('kirimNotifikasiKKG', {
+        kategori, judul, tanggalKegiatan, lokasi, pesan,
+        pengirim: localStorage.getItem('sesi_rumah_agus_salim') || NAMA_SUPER_ADMIN
+      });
+
+      btn.disabled = false;
+      if (res.status === 'success') {
+        alert(res.message);
+        document.getElementById('notif-judul').value = '';
+        document.getElementById('notif-tanggal').value = '';
+        document.getElementById('notif-lokasi').value = '';
+        document.getElementById('notif-pesan').value = '';
+        info.innerText = '';
+        muatBadgeNotifikasi();
+      } else {
+        info.style.color = '#dc2626';
+        info.innerText = res.message;
+      }
+    }
+
+    function bukaHalamanUbahAkun() {
+      const namaSekarang = localStorage.getItem('sesi_rumah_agus_salim') || '';
+      const roleSekarang = localStorage.getItem('role_rumah_agus_salim') || '';
+      const instansiSekarang = localStorage.getItem('instansi_rumah_agus_salim') || '';
+      const nipSekarang = localStorage.getItem('nip_rumah_agus_salim') || '';
+
+      const inputNama = document.getElementById('edit-nama-akun');
+      inputNama.value = namaSekarang;
+      inputNama.readOnly = isSuperAdminUser(namaSekarang, roleSekarang);
+
+      document.getElementById('edit-nip-akun').value = nipSekarang !== '-' ? nipSekarang : '';
+      document.getElementById('edit-instansi-akun').value = instansiSekarang;
+      document.getElementById('edit-pass-lama').value = '';
+      document.getElementById('edit-pass-baru').value = '';
+      document.getElementById('edit-pass-konfirmasi').value = '';
+      document.getElementById('pesan-ubah-akun').innerText = '';
+
+      bukaHalaman('halaman-ubah-akun');
+    }
+
+    async function kirimUbahAkun() {
+      const namaLama = localStorage.getItem('sesi_rumah_agus_salim');
+      const roleSekarang = localStorage.getItem('role_rumah_agus_salim') || 'Guru';
+      const namaBaru = document.getElementById('edit-nama-akun').value;
+      const nipBaru = document.getElementById('edit-nip-akun').value;
+      const instansiBaru = document.getElementById('edit-instansi-akun').value;
+      const passLama = document.getElementById('edit-pass-lama').value;
+      const passBaru = document.getElementById('edit-pass-baru').value;
+      const passKonf = document.getElementById('edit-pass-konfirmasi').value;
+      const pesan = document.getElementById('pesan-ubah-akun');
+      const btn = document.getElementById('btn-simpan-akun');
+
+      if (passBaru && passBaru !== passKonf) {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = 'Konfirmasi password baru tidak sama!';
+        return;
+      }
+
+      pesan.style.color = '#2563eb';
+      pesan.innerText = 'Menyimpan perubahan akun...';
+      btn.disabled = true;
+
+      const res = await panggilAPI('prosesUbahAkun', { namaLama, namaBaru, instansiBaru, passLama, passBaru, nipBaru });
+      btn.disabled = false;
+      if (res.status === 'success') {
+        localStorage.setItem('sesi_rumah_agus_salim', res.nama);
+        localStorage.setItem('instansi_rumah_agus_salim', res.instansi);
+        localStorage.setItem('nip_rumah_agus_salim', res.nip || nipBaru || '-');
+        simpanMenuTerkelolaLokal(res.menuTerkelola || []);
+        alert(res.message);
+        masukKePortal(res.nama, roleSekarang, res.instansi, res.nip || nipBaru || '-');
+      } else {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = res.message;
+      }
+    }
+
+    function bukaAplikasiTertaut(namaApp, baseUrl, menuKey = '') {
+      if (!baseUrl || baseUrl.includes('TEMPEL_LINK_')) {
+        alert('Tautan aplikasi ' + namaApp + ' sedang disiapkan dan akan segera ditautkan oleh Admin.');
+        return;
+      }
+
+      const namaGuru = localStorage.getItem('sesi_rumah_agus_salim');
+      const roleGuru = localStorage.getItem('role_rumah_agus_salim') || 'Guru';
+      const isSuperAdmin = isSuperAdminUser(namaGuru, roleGuru);
+      const isAdminMenu = menuKey ? punyaAksesAdminMenu(menuKey) : isSuperAdmin;
+
+      panggilAPI('prosesCatatLog', {
+        nama: namaGuru,
+        aktivitas: 'Membuka ' + namaApp + ' [' + (isAdminMenu ? 'Admin Menu' : roleGuru) + ']'
+      });
+
+      const separator = baseUrl.includes('?') ? '&' : '?';
+      const roleParam = isSuperAdmin ? 'superadmin' : encodeURIComponent(roleGuru.toLowerCase());
+      const adminParam = isAdminMenu ? '1' : '0';
+      const finalUrl = `${baseUrl}${separator}role=${roleParam}&user=${encodeURIComponent(namaGuru)}&menu_admin=${adminParam}`;
+      window.open(finalUrl, '_blank');
+    }
+
+    function bukaLinkSosmed(namaPlatform, url) {
+      const namaGuru = localStorage.getItem('sesi_rumah_agus_salim');
+      if (!url || url.includes('TEMPEL_LINK_')) {
+        alert('Tautan ' + namaPlatform + ' sedang disiapkan dan akan segera ditautkan oleh Admin.');
+        return;
+      }
+      panggilAPI('prosesCatatLog', { nama: namaGuru, aktivitas: 'Membuka ' + namaPlatform });
+      window.open(url, '_blank');
+    }
+
+    function bukaHalamanKarya() {
+      bukaHalaman('halaman-karya');
+      gantiTabKarya('lihat');
+    }
+
+    async function gantiTabKarya(tab) {
+      document.getElementById('tab-lihat-karya').classList.toggle('aktif', tab === 'lihat');
+      document.getElementById('tab-unggah-karya').classList.toggle('aktif', tab === 'unggah');
+      document.getElementById('konten-lihat-karya').classList.toggle('hidden', tab !== 'lihat');
+      document.getElementById('konten-unggah-karya').classList.toggle('hidden', tab !== 'unggah');
+
+      if (tab === 'lihat') {
+        document.getElementById('loading-karya').classList.remove('hidden');
+        document.getElementById('daftar-karya-wadah').innerHTML = '';
+        const res = await panggilAPI('ambilDaftarKarya');
+        document.getElementById('loading-karya').classList.add('hidden');
+        if (res.status !== 'success') return;
+        const wadah = document.getElementById('daftar-karya-wadah');
+        if (res.karya.length === 0) {
+          wadah.innerHTML = '<div style="text-align:center; font-size:13px; color:#64748b; padding:16px;">Belum ada karya yang diunggah. Jadilah yang pertama berbagi karya!</div>';
+          return;
+        }
+        wadah.innerHTML = res.karya.map(k => `
+          <div class="karya-box">
+            <div style="font-size:10px; font-weight:bold; color:#7c3aed;">${k.kategori} • ${k.waktu}</div>
+            <div style="font-weight:bold; font-size:14px; color:#0f172a; margin:3px 0;">${k.judul}</div>
+            <div style="font-size:12px; color:#475569; margin-bottom:6px;">${k.deskripsi}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e8f0; padding-top:6px;">
+              <span style="font-size:11px; color:#334155;">✍️ <strong>${k.pembuat}</strong> (${k.jabatan})</span>
+              <a href="${k.tautan}" target="_blank" style="background:#7c3aed; color:white; text-decoration:none; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:bold;">Buka Karya</a>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function prosesKirimKarya() {
+      const judul = document.getElementById('karya-judul').value;
+      const kategori = document.getElementById('karya-kategori').value;
+      const deskripsi = document.getElementById('karya-deskripsi').value;
+      const linkManual = document.getElementById('karya-link').value;
+      const pesan = document.getElementById('pesan-karya');
+      const btn = document.getElementById('btn-kirim-karya');
+
+      const nama = localStorage.getItem('sesi_rumah_agus_salim');
+      const jabatan = localStorage.getItem('role_rumah_agus_salim') || 'Guru';
+      const instansi = localStorage.getItem('instansi_rumah_agus_salim') || '-';
+
+      btn.disabled = true;
+      pesan.style.color = '#2563eb';
+      pesan.innerText = 'Sedang menerbitkan karya...';
+
+      const res = await panggilAPI('simpanKaryaKKG', {
+        nama, jabatan, instansi, judul, kategori, deskripsi, linkManual
+      });
+
+      btn.disabled = false;
+      if (res.status === 'success') {
+        alert(res.message);
+        document.getElementById('karya-judul').value = '';
+        document.getElementById('karya-deskripsi').value = '';
+        document.getElementById('karya-link').value = '';
+        pesan.innerText = '';
+        gantiTabKarya('lihat');
+      } else {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = res.message;
+      }
+    }
+
+    async function bukaHalamanPresensi() {
+      bukaHalaman('halaman-presensi');
+      document.getElementById('loading-presensi').classList.remove('hidden');
+      document.getElementById('konten-presensi').classList.add('hidden');
+      document.getElementById('pesan-presensi').innerText = '';
+
+      const res = await panggilAPI('ambilInfoPresensi');
+      document.getElementById('loading-presensi').classList.add('hidden');
+      if (res.status !== 'success') return alert(res.message);
+
+      document.getElementById('konten-presensi').classList.remove('hidden');
+      const elStatus = document.getElementById('info-sesi-status');
+      elStatus.innerText = res.sesiStatus;
+      elStatus.style.color = res.sesiStatus === 'BUKA' ? '#059669' : '#dc2626';
+
+      document.getElementById('info-sesi-tempat').innerText = res.tempat;
+      document.getElementById('info-sesi-radius').innerText = res.radius;
+      document.getElementById('btn-mulai-fingerprint').disabled = (res.sesiStatus !== 'BUKA');
+
+      const panelKelola = document.getElementById('panel-kelola-presensi');
+      if (punyaAksesAdminMenu('presensi')) {
+        panelKelola.classList.remove('hidden');
+        document.getElementById('admin-sesi-status').value = res.sesiStatus;
+        document.getElementById('admin-sesi-tempat').value = res.tempat;
+        document.getElementById('admin-sesi-radius').value = res.radius;
+        document.getElementById('admin-koordinat-teks').innerText = res.lat + ', ' + res.lng;
+      } else {
+        panelKelola.classList.add('hidden');
+      }
+
+      const wadahHadir = document.getElementById('list-hadir-hari-ini');
+      if (res.daftarHadir.length === 0) {
+        wadahHadir.innerHTML = '<div style="font-size:12px; color:#64748b;">Belum ada peserta yang presensi hari ini.</div>';
+      } else {
+        wadahHadir.innerHTML = res.daftarHadir.map(h => `
+          <div class="list-item">
+            <div>
+              <strong>${h.nama}</strong> <span style="font-size:10px; color:#0284c7;">[${h.jabatan}]</span><br>
+              <span style="font-size:10px; color:#059669;">✅ ${h.verifikasi}</span>
+            </div>
+            <div style="text-align:right; font-size:11px;">
+              ${h.jam} WIB
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function ambilLokasiGPSAman() {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) {
+          reject({ code: 0, message: 'Perangkat/browser tidak mendukung GPS.' });
+          return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve(pos),
+          (err1) => {
+            if (err1 && err1.code === 1) {
+              reject(err1);
+              return;
+            }
+            navigator.geolocation.getCurrentPosition(
+              (pos2) => resolve(pos2),
+              (err2) => reject(err2 || err1),
+              { enableHighAccuracy: false, timeout: 25000, maximumAge: 120000 }
+            );
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
+        );
+      });
+    }
+
+    async function mulaiVerifikasiSidikJari() {
+      const pesan = document.getElementById('pesan-presensi');
+      const btn = document.getElementById('btn-mulai-fingerprint');
+      const namaUser = localStorage.getItem('sesi_rumah_agus_salim') || 'Pengguna KKG';
+      const jabatanUser = localStorage.getItem('role_rumah_agus_salim') || 'Guru';
+
+      btn.disabled = true;
+      pesan.style.color = '#2563eb';
+      statusVerifikasiSidikJari = 'GPS Terverifikasi';
+
+      try {
+        pesan.innerText = '📡 Mengambil titik lokasi GPS HP Anda...';
+        const pos = await ambilLokasiGPSAman();
+
+        if (window.PublicKeyCredential && typeof navigator.credentials !== 'undefined' && navigator.credentials.create) {
+          pesan.innerText = '👆 Memeriksa verifikasi sidik jari/kunci layar HP...';
+          try {
+            const challenge = new Uint8Array(32);
+            window.crypto.getRandomValues(challenge);
+            const userId = new Uint8Array(16);
+            window.crypto.getRandomValues(userId);
+
+            await navigator.credentials.create({
+              publicKey: {
+                challenge: challenge,
+                rp: { name: 'Rumah Agus Salim KKG' },
+                user: { id: userId, name: namaUser, displayName: namaUser },
+                pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+                authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'preferred' },
+                timeout: 25000
+              }
+            });
+            statusVerifikasiSidikJari = 'Sidik Jari HP';
+          } catch (bioErr) {
+            statusVerifikasiSidikJari = 'Lokasi GPS';
+          }
+        }
+
+        pesan.innerText = '⏳ Menyimpan data presensi...';
+        const res = await panggilAPI('kirimPresensiLengkap', {
+          nama: namaUser,
+          jabatan: jabatanUser,
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          verifikasi: statusVerifikasiSidikJari
+        });
+
+        btn.disabled = false;
+        if (res && res.status === 'success') {
+          pesan.style.color = '#059669';
+          pesan.innerText = '✅ ' + res.message;
+          const infoRes = await panggilAPI('ambilInfoPresensi');
+          if (infoRes && infoRes.status === 'success') {
+            const wadahHadir = document.getElementById('list-hadir-hari-ini');
+            wadahHadir.innerHTML = infoRes.daftarHadir.length === 0
+              ? '<div style="font-size:12px; color:#64748b;">Belum ada peserta yang presensi hari ini.</div>'
+              : infoRes.daftarHadir.map(h => `
+                <div class="list-item">
+                  <div>
+                    <strong>${h.nama}</strong> <span style="font-size:10px; color:#0284c7;">[${h.jabatan}]</span><br>
+                    <span style="font-size:10px; color:#059669;">✅ ${h.verifikasi}</span>
+                  </div>
+                  <div style="text-align:right; font-size:11px;">
+                    ${h.jam} WIB
+                  </div>
+                </div>
+              `).join('');
+          }
+        } else {
+          pesan.style.color = '#dc2626';
+          pesan.innerText = '❌ ' + ((res && res.message) ? res.message : 'Gagal mengirim presensi.');
+        }
+      } catch (err) {
+        btn.disabled = false;
+        pesan.style.color = '#dc2626';
+        if (err && err.code === 1) {
+          pesan.innerText = '❌ Izin lokasi GPS diblokir di browser. Buka ikon kunci/gembok atau Setelan situs di browser HP lalu izinkan Lokasi.';
+        } else {
+          pesan.innerText = '❌ Gagal membaca lokasi GPS HP (' + ((err && err.message) ? err.message : 'periksa GPS & koneksi') + ').';
+        }
+      }
+    }
+
+    async function simpanLokasiAdminDariHP() {
+      const status = document.getElementById('admin-sesi-status').value;
+      const tempat = document.getElementById('admin-sesi-tempat').value.trim();
+      const radius = document.getElementById('admin-sesi-radius').value || 100;
+      const btn = document.getElementById('btn-ambil-gps-admin');
+
+      if (!tempat) return alert('Isi nama tempat KKG terlebih dahulu!');
+      btn.disabled = true;
+      btn.innerText = '📡 Mengambil titik GPS HP Anda...';
+
+      try {
+        const pos = await ambilLokasiGPSAman();
+        const res = await panggilAPI('setelLokasiKKG', {
+          adminNama: localStorage.getItem('sesi_rumah_agus_salim'),
+          status,
+          tempat,
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          radius
+        });
+        btn.disabled = false;
+        btn.innerText = '📡 Gunakan Titik GPS HP Saya & Simpan';
+        alert(res.message);
+        if (res.status === 'success') {
+          document.getElementById('admin-koordinat-teks').innerText = pos.coords.latitude.toFixed(6) + ', ' + pos.coords.longitude.toFixed(6);
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerText = '📡 Gunakan Titik GPS HP Saya & Simpan';
+        if (err && err.code === 1) {
+          alert('Izin lokasi GPS diblokir di browser! Aktifkan izin Lokasi untuk situs ini di pengaturan browser HP.');
+        } else {
+          alert('Gagal membaca GPS HP! Pastikan Lokasi/GPS HP aktif dan coba lagi.');
+        }
+      }
+    }
+
+    async function bukaHalamanKeuangan() {
+      bukaHalaman('halaman-keuangan');
+      document.getElementById('loading-keuangan').classList.remove('hidden');
+      document.getElementById('konten-keuangan').classList.add('hidden');
+
+      const bolehEdit = punyaAksesAdminMenu('keuangan');
+      document.getElementById('panel-kelola-keuangan').classList.toggle('hidden', !bolehEdit);
+      if (bolehEdit) resetFormKeuangan();
+
+      const res = await panggilAPI('ambilLaporanKeuangan');
+      document.getElementById('loading-keuangan').classList.add('hidden');
+      if (res.status !== 'success') return alert(res.message);
+
+      document.getElementById('konten-keuangan').classList.remove('hidden');
+      document.getElementById('kas-total-debet').innerText = formatRupiah(res.totalDebet);
+      document.getElementById('kas-total-kredit').innerText = formatRupiah(res.totalKredit);
+      document.getElementById('kas-sisa-saldo').innerText = formatRupiah(res.sisaKas);
+
+      daftarTransaksiKeuanganGlobal = res.transaksi || [];
+
+      const rekapBulan = res.ringkasanBulanan || [];
+      document.getElementById('rekap-keuangan-bulanan').innerHTML = rekapBulan.length === 0
+        ? '<div style="font-size:12px; color:#64748b; text-align:center; padding:8px;">Belum ada rekap bulanan.</div>'
+        : `
+          <table class="tabel-laporan">
+            <thead>
+              <tr>
+                <th>Bulan</th>
+                <th style="text-align:right;">Debet</th>
+                <th style="text-align:right;">Kredit</th>
+                <th style="text-align:right;">Sisa Kas</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rekapBulan.map(b => `
+                <tr>
+                  <td><strong>${b.bulan}</strong></td>
+                  <td style="text-align:right; color:#15803d;">${formatRupiah(b.debet)}</td>
+                  <td style="text-align:right; color:#dc2626;">${formatRupiah(b.kredit)}</td>
+                  <td style="text-align:right; font-weight:bold; color:#1e3a8a;">${formatRupiah(b.sisa)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+
+      document.getElementById('daftar-transaksi-keuangan').innerHTML = daftarTransaksiKeuanganGlobal.length === 0
+        ? '<div style="font-size:12px; color:#64748b; text-align:center; padding:10px;">Belum ada rincian transaksi.</div>'
+        : daftarTransaksiKeuanganGlobal.map(t => `
+          <div class="karya-box" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:11px;">
+              <strong>${t.bulan} • ${t.tanggal}</strong>
+              <span style="font-weight:800; color:${t.jenis === 'Kredit' ? '#dc2626' : '#15803d'};">${t.jenis}</span>
+            </div>
+            <div style="font-size:13px; font-weight:700; color:#0f172a; margin:3px 0;">${t.uraian}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+              <strong>${formatRupiah(t.nominal)}</strong>
+              ${bolehEdit ? `
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="btn-mini" style="background:#0284c7;" onclick="mulaiEditKeuangan('${t.id}')">Edit</button>
+                  <button type="button" class="btn-mini" style="background:#dc2626;" onclick="hapusKeuangan('${t.id}')">Hapus</button>
+                </div>
+              ` : `<span style="font-size:10px; color:#64748b;">Oleh: ${t.penginput}</span>`}
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function mulaiEditKeuangan(idTransaksi) {
+      const target = daftarTransaksiKeuanganGlobal.find(item => String(item.id) === String(idTransaksi));
+      if (!target) return;
+      document.getElementById('judul-form-keuangan').innerText = '✏️ Edit Transaksi Keuangan';
+      document.getElementById('keuangan-id-edit').value = target.id;
+      document.getElementById('keuangan-bulan').value = target.bulan;
+      document.getElementById('keuangan-jenis').value = target.jenis;
+      document.getElementById('keuangan-tanggal').value = target.tanggal;
+      document.getElementById('keuangan-uraian').value = target.uraian;
+      document.getElementById('keuangan-nominal').value = target.nominal;
+      document.getElementById('pesan-keuangan').innerText = '';
+    }
+
+    function resetFormKeuangan() {
+      document.getElementById('judul-form-keuangan').innerText = '✏️ Tambah Transaksi Keuangan';
+      document.getElementById('keuangan-id-edit').value = '';
+      document.getElementById('keuangan-tanggal').value = tanggalHariIniGlobal || '';
+      document.getElementById('keuangan-uraian').value = '';
+      document.getElementById('keuangan-nominal').value = '';
+      document.getElementById('pesan-keuangan').innerText = '';
+    }
+
+    async function simpanKeuangan() {
+      const id = document.getElementById('keuangan-id-edit').value;
+      const bulan = document.getElementById('keuangan-bulan').value;
+      const jenis = document.getElementById('keuangan-jenis').value;
+      const tanggal = document.getElementById('keuangan-tanggal').value.trim();
+      const uraian = document.getElementById('keuangan-uraian').value.trim();
+      const nominal = document.getElementById('keuangan-nominal').value;
+      const pesan = document.getElementById('pesan-keuangan');
+      const btn = document.getElementById('btn-simpan-keuangan');
+
+      if (!uraian || !nominal || Number(nominal) <= 0) {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = 'Uraian dan nominal wajib diisi dengan benar!';
+        return;
+      }
+
+      btn.disabled = true;
+      pesan.style.color = '#15803d';
+      pesan.innerText = 'Menyimpan data keuangan...';
+
+      const res = await panggilAPI('simpanTransaksiKeuangan', {
+        id, bulan, jenis, tanggal, uraian, nominal,
+        penginput: localStorage.getItem('sesi_rumah_agus_salim')
+      });
+
+      btn.disabled = false;
+      if (res.status === 'success') {
+        alert(res.message);
+        bukaHalamanKeuangan();
+      } else {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = res.message;
+      }
+    }
+
+    async function hapusKeuangan(idTransaksi) {
+      if (!confirm('Hapus transaksi keuangan ini?')) return;
+      const res = await panggilAPI('hapusTransaksiKeuangan', {
+        penginput: localStorage.getItem('sesi_rumah_agus_salim'),
+        id: idTransaksi
+      });
+      alert(res.message);
+      if (res.status === 'success') bukaHalamanKeuangan();
+    }
+
+    async function bukaHalamanKegiatan2026() {
+      bukaHalaman('halaman-kegiatan-2026');
+      document.getElementById('loading-kegiatan-2026').classList.remove('hidden');
+      document.getElementById('konten-kegiatan-2026').classList.add('hidden');
+
+      const bolehUpload = punyaAksesAdminMenu('bulanan') || punyaAksesAdminMenu('kegiatan_2026');
+      document.getElementById('panel-upload-kegiatan-2026').classList.toggle('hidden', !bolehUpload);
+
+      const res = await panggilAPI('ambilLaporanKegiatan2026');
+      document.getElementById('loading-kegiatan-2026').classList.add('hidden');
+      if (res.status !== 'success') return alert(res.message);
+
+      document.getElementById('konten-kegiatan-2026').classList.remove('hidden');
+      const wadah = document.getElementById('daftar-kegiatan-2026');
+      const list = res.laporan || [];
+
+      if (list.length === 0) {
+        wadah.innerHTML = '<div style="text-align:center; font-size:13px; color:#64748b; padding:16px;">Belum ada laporan kegiatan di folder Tahun 2026.</div>';
+        return;
+      }
+
+      wadah.innerHTML = list.map(item => `
+        <div class="karya-box">
+          <div style="font-size:10px; font-weight:bold; color:#1e3a8a;">📁 Folder ${item.tahunFolder} • ${item.bulan}</div>
+          <div style="font-weight:800; font-size:14px; color:#0f172a; margin:3px 0;">${item.judul}</div>
+          <div style="font-size:12px; color:#475569; margin-bottom:6px;">${item.keterangan}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e8f0; padding-top:6px;">
+            <span style="font-size:11px; color:#334155;">📤 ${item.pengunggah}</span>
+            ${item.tautan ? `<a href="${item.tautan}" target="_blank" style="background:#1e3a8a; color:white; text-decoration:none; padding:5px 10px; border-radius:6px; font-size:11px; font-weight:bold;">⬇️ Download / Buka</a>` : '<span style="font-size:11px; color:#64748b;">-</span>'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function bacaFileBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const hasil = String(reader.result || '');
+          const bagian = hasil.split(',');
+          resolve({
+            base64: bagian.length > 1 ? bagian[1] : '',
+            mimeType: file.type || 'application/octet-stream',
+            namaFile: file.name
+          });
+        };
+        reader.onerror = err => reject(err);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function prosesUploadKegiatan2026() {
+      const bulan = document.getElementById('keg26-bulan').value;
+      const judul = document.getElementById('keg26-judul').value.trim();
+      const keterangan = document.getElementById('keg26-keterangan').value.trim();
+      const tautan = document.getElementById('keg26-link').value.trim();
+      const fileInput = document.getElementById('keg26-file');
+      const pesan = document.getElementById('pesan-keg26');
+      const btn = document.getElementById('btn-upload-keg26');
+
+      if (!judul) {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = 'Judul laporan kegiatan wajib diisi!';
+        return;
+      }
+
+      let fileData = { base64: '', mimeType: '', namaFile: '' };
+      if (fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        if (f.size > 4 * 1024 * 1024) {
+          pesan.style.color = '#dc2626';
+          pesan.innerText = 'Ukuran file maksimal 4 MB untuk unggahan langsung, atau gunakan tautan Google Drive.';
+          return;
+        }
+        fileData = await bacaFileBase64(f);
+      }
+
+      if (!tautan && !fileData.base64) {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = 'Pilih file atau isi tautan dokumen laporan kegiatan!';
+        return;
+      }
+
+      btn.disabled = true;
+      pesan.style.color = '#1e3a8a';
+      pesan.innerText = 'Mengunggah laporan ke folder Tahun 2026...';
+
+      const res = await panggilAPI('simpanLaporanKegiatan2026', {
+        bulan, judul, keterangan, tautan,
+        fileBase64: fileData.base64,
+        namaFile: fileData.namaFile,
+        mimeType: fileData.mimeType,
+        pengunggah: localStorage.getItem('sesi_rumah_agus_salim')
+      });
+
+      btn.disabled = false;
+      if (res.status === 'success') {
+        alert(res.message);
+        document.getElementById('keg26-judul').value = '';
+        document.getElementById('keg26-keterangan').value = '';
+        document.getElementById('keg26-link').value = '';
+        fileInput.value = '';
+        pesan.innerText = '';
+        bukaHalamanKegiatan2026();
+      } else {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = res.message;
+      }
+    }
+
+    async function bukaHalamanTabungan() {
+      bukaHalaman('halaman-tabungan');
+      document.getElementById('loading-tabungan').classList.remove('hidden');
+      document.getElementById('konten-tabungan').classList.add('hidden');
+
+      const bolehInput = punyaAksesAdminMenu('tabungan');
+      document.getElementById('panel-input-tabungan').classList.toggle('hidden', !bolehInput);
+      document.getElementById('tabungan-tanggal').value = tanggalHariIniGlobal || '';
+
+      const res = await panggilAPI('ambilLaporanTabungan');
+      document.getElementById('loading-tabungan').classList.add('hidden');
+      if (res.status !== 'success') return alert(res.message);
+
+      document.getElementById('konten-tabungan').classList.remove('hidden');
+      document.getElementById('total-semua-tabungan').innerText = formatRupiah(res.totalTabungan);
+
+      if (bolehInput) {
+        const selectGuru = document.getElementById('tabungan-nama-guru');
+        const listGuru = res.daftarGuru || [];
+        selectGuru.innerHTML = listGuru.length === 0
+          ? '<option value="">-- Belum ada akun guru terdaftar --</option>'
+          : listGuru.map(g => `<option value="${g.nama.replace(/"/g, '&quot;')}">${g.nama} (${g.instansi})</option>`).join('');
+      }
+
+      const rekapGuru = res.rekapPerGuru || [];
+      document.getElementById('rekap-tabungan-guru').innerHTML = rekapGuru.length === 0
+        ? '<div style="font-size:12px; color:#64748b; text-align:center; padding:8px;">Belum ada tabungan guru tercatat.</div>'
+        : `
+          <table class="tabel-laporan">
+            <thead>
+              <tr>
+                <th>Nama Guru</th>
+                <th style="text-align:center;">Setoran</th>
+                <th style="text-align:right;">Total Tabungan</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rekapGuru.map(rg => `
+                <tr>
+                  <td><strong>${rg.nama}</strong><br><span style="font-size:10px; color:#475569;">${rg.instansi}</span></td>
+                  <td style="text-align:center;">${rg.jumlahSetoran}x</td>
+                  <td style="text-align:right; font-weight:bold; color:#c2410c;">${formatRupiah(rg.total)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+
+      const riwayat = res.catatan || [];
+      document.getElementById('daftar-riwayat-tabungan').innerHTML = riwayat.length === 0
+        ? '<div style="font-size:12px; color:#64748b; text-align:center; padding:8px;">Belum ada riwayat tabungan.</div>'
+        : riwayat.map(c => `
+          <div class="list-item">
+            <div>
+              <strong>${c.namaGuru}</strong> <span style="font-size:10px; color:#0284c7;">[${c.bulan}]</span><br>
+              <span style="font-size:10px; color:#475569;">${c.tanggal} • ${c.keterangan}</span>
+            </div>
+            <div style="text-align:right; font-size:12px; font-weight:800; color:#c2410c;">
+              ${formatRupiah(c.nominal)}
+            </div>
+          </div>
+        `).join('');
+    }
+
+    async function simpanTabungan() {
+      const namaGuru = document.getElementById('tabungan-nama-guru').value.trim();
+      const bulan = document.getElementById('tabungan-bulan').value;
+      const tanggal = document.getElementById('tabungan-tanggal').value.trim();
+      const nominal = document.getElementById('tabungan-nominal').value;
+      const keterangan = document.getElementById('tabungan-keterangan').value.trim();
+      const pesan = document.getElementById('pesan-tabungan');
+      const btn = document.getElementById('btn-simpan-tabungan');
+
+      if (!namaGuru || !nominal || Number(nominal) <= 0) {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = 'Pilih nama guru dan isi nominal tabungan (> 0)!';
+        return;
+      }
+
+      btn.disabled = true;
+      pesan.style.color = '#c2410c';
+      pesan.innerText = 'Menyimpan tabungan bulanan guru...';
+
+      const res = await panggilAPI('simpanTabunganKKG', {
+        namaGuru, bulan, tanggal, nominal, keterangan,
+        penginput: localStorage.getItem('sesi_rumah_agus_salim')
+      });
+
+      btn.disabled = false;
+      if (res.status === 'success') {
+        alert(res.message);
+        document.getElementById('tabungan-nominal').value = '';
+        document.getElementById('tabungan-keterangan').value = '';
+        pesan.innerText = '';
+        bukaHalamanTabungan();
+      } else {
+        pesan.style.color = '#dc2626';
+        pesan.innerText = res.message;
+      }
+    }
+
+    function renderKartuAdminMenu() {
+      const wadah = document.getElementById('daftar-kartu-admin-menu');
+      if (!wadah) return;
+
+      const opsiPengguna = ['__SUPER_ADMIN__', ...daftarGuruGlobal.map(g => g.nama).filter(n => !isSuperAdminUser(n, ''))];
+      const opsiUnik = [...new Set(opsiPengguna)];
+
+      wadah.innerHTML = KATALOG_MENU.map(m => {
+        const adminSaatIni = petaAdminMenuGlobal[m.key] || NAMA_SUPER_ADMIN;
+        const selectOptions = opsiUnik.map(namaCalon => {
+          const isSuperOpt = namaCalon === '__SUPER_ADMIN__';
+          const nilaiOpt = isSuperOpt ? NAMA_SUPER_ADMIN : namaCalon;
+          const labelOpt = isSuperOpt ? `${NAMA_SUPER_ADMIN} (Super Admin)` : namaCalon;
+          const selected = adminSaatIni.trim().toLowerCase() === nilaiOpt.trim().toLowerCase() ? 'selected' : '';
+          return `<option value="${nilaiOpt.replace(/"/g, '&quot;')}" ${selected}>${labelOpt}</option>`;
+        }).join('');
+
+        return `
+          <div class="admin-menu-card">
+            <div class="admin-menu-top">
+              <div>
+                <div class="admin-menu-heading">${m.icon} ${m.label}</div>
+                <div style="font-size:11px; color:#64748b;">${m.desc}</div>
+              </div>
+              <button type="button" class="btn-mini" style="background:#0284c7;" onclick="masukLangsungKeMenu('${m.key}')">
+                Masuk Menu →
+              </button>
+            </div>
+            <div style="font-size:11px; color:#334155;">
+              Admin Aktif: <strong>${adminSaatIni}</strong>
+            </div>
+            <div class="admin-menu-assign">
+              <select id="select-admin-${m.key}">${selectOptions}</select>
+              <button type="button" onclick="simpanPenugasanAdminMenu('${m.key}')">Simpan Admin</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function simpanPenugasanAdminMenu(menuKey) {
+      const selectEl = document.getElementById('select-admin-' + menuKey);
+      if (!selectEl) return;
+      const namaAdminTugas = selectEl.value;
+      const adminNama = localStorage.getItem('sesi_rumah_agus_salim');
+
+      const res = await panggilAPI('simpanAdminMenu', { adminNama, menuKey, namaAdminTugas });
+      alert(res.message);
+      if (res.status === 'success') {
+        petaAdminMenuGlobal = res.adminMenu || petaAdminMenuGlobal;
+        renderKartuAdminMenu();
+      }
+    }
+
+    function masukLangsungKeMenu(menuKey) {
+      if (menuKey === 'presensi') {
+        bukaHalamanPresensi();
+      } else if (menuKey === 'lonceng') {
+        bukaHalamanNotifikasi();
+      } else if (menuKey === 'Sagas') {
+        bukaAplikasiTertaut('Sagas Agus Salim', LINK_Sagas_AGUS_SALIM, 'Sagas');
+      } else if (menuKey === 'sertifikat') {
+        bukaAplikasiTertaut('Sertifikat Kegiatan KKG', LINK_SERTIFIKAT_KKG, 'sertifikat');
+      } else if (menuKey === 'karya') {
+        bukaHalamanKarya();
+      } else if (menuKey === 'sosmed') {
+        bukaHalaman('halaman-sosmed');
+      } else if (menuKey === 'keuangan') {
+        bukaHalamanKeuangan();
+      } else if (menuKey === 'bulanan') {
+        bukaHalamanKegiatan2026();
+      } else if (menuKey === 'tabungan') {
+        bukaHalamanTabungan();
+      }
+    }
+
+    function renderTabelLaporanHadir() {
+      const modeFilter = document.getElementById('filter-tanggal-hadir').value;
+      const dataTampil = modeFilter === 'HARI_INI'
+        ? dataRekapHadirGlobal.filter(h => h.tanggal === tanggalHariIniGlobal)
+        : dataRekapHadirGlobal;
+
+      const labelPeriode = modeFilter === 'HARI_INI'
+        ? 'Tanggal: ' + tanggalHariIniGlobal
+        : 'Semua Riwayat (Dicetak: ' + tanggalHariIniGlobal + ')';
+
+      document.getElementById('cetak-sub-info').innerText =
+        'Lokasi: ' + (dataLokasiCfgGlobal.tempat || '-') + ' | ' + labelPeriode;
+      document.getElementById('cetak-tanggal-ttd').innerText = tanggalHariIniGlobal;
+
+      const wadahRekap = document.getElementById('rekap-hadir-admin');
+      if (dataTampil.length === 0) {
+        wadahRekap.innerHTML = '<div style="font-size:12px; color:#64748b; text-align:center; padding:12px;">Belum ada data kehadiran pada periode ini.</div>';
+        return;
+      }
+
+      const urutAwal = [...dataTampil].reverse();
+
+      wadahRekap.innerHTML = `
+        <table class="tabel-laporan">
+          <thead>
+            <tr>
+              <th style="width:24px; text-align:center;">No</th>
+              <th>Nama Lengkap & Jabatan</th>
+              <th>Lokasi & Waktu</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${urutAwal.map((h, idx) => `
+              <tr>
+                <td style="text-align:center;">${idx + 1}</td>
+                <td><strong>${h.nama}</strong><br><span style="font-size:10px; color:#475569;">${h.jabatan}</span></td>
+                <td>${h.tempat}<br><span style="font-size:10px; color:#475569;">${h.tanggal} • ${h.jam} WIB</span></td>
+                <td style="color:#059669; font-weight:bold;">Hadir<br><span style="font-size:9px; color:#334155; font-weight:normal;">${h.verifikasi}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function unduhLaporanPDF(idElemen, namaDasarFile) {
+      const elemen = document.getElementById(idElemen);
+      if (!elemen) return;
+
+      const maxHeightAsli = elemen.style.maxHeight;
+      const overflowAsli = elemen.style.overflowY;
+      elemen.style.maxHeight = 'none';
+      elemen.style.overflowY = 'visible';
+
+      const tglAman = (tanggalHariIniGlobal || 'KKG').replace(/\//g, '-');
+      const opsiPDF = {
+        margin: [10, 10, 10, 10],
+        filename: namaDasarFile + '_' + tglAman + '.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opsiPDF).from(elemen).save().then(() => {
+        elemen.style.maxHeight = maxHeightAsli;
+        elemen.style.overflowY = overflowAsli;
+      }).catch(() => {
+        elemen.style.maxHeight = maxHeightAsli;
+        elemen.style.overflowY = overflowAsli;
+        window.print();
+      });
+    }
+
+    async function bukaPanelAdmin() {
+      bukaHalaman('halaman-admin');
+      document.getElementById('loading-admin').classList.remove('hidden');
+      document.getElementById('konten-admin').classList.add('hidden');
+
+      const res = await panggilAPI('ambilDataSuperAdmin', { adminNama: localStorage.getItem('sesi_rumah_agus_salim') });
+      document.getElementById('loading-admin').classList.add('hidden');
+      if (res.status !== 'success') return alert(res.message);
+
+      document.getElementById('konten-admin').classList.remove('hidden');
+      dataRekapHadirGlobal = res.rekapHadir || [];
+      dataLokasiCfgGlobal = res.lokasiCfg || {};
+      tanggalHariIniGlobal = res.tanggalHariIni || '';
+      daftarGuruGlobal = res.guru || [];
+      petaAdminMenuGlobal = res.adminMenu || {};
+
+      renderKartuAdminMenu();
+      renderTabelLaporanHadir();
+
+      document.getElementById('daftar-guru-admin').innerHTML = `
+        <table class="tabel-laporan">
+          <thead>
+            <tr>
+              <th style="width:24px; text-align:center;">No</th>
+              <th>Nama, NIP & Instansi</th>
+              <th>Jabatan</th>
+              <th style="width:65px; text-align:center;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${res.guru.map((g, i) => `
+              <tr>
+                <td style="text-align:center;">${i + 1}</td>
+                <td>
+                  <strong>${g.nama}</strong><br>
+                  <span style="font-size:10px; color:#334155;">NIP: ${g.nip || '-'}</span><br>
+                  <span style="font-size:10px; color:#475569;">${g.instansi}</span>
+                </td>
+                <td style="font-size:10px; color:#0284c7; font-weight:bold;">${g.role}</td>
+                <td style="text-align:center;">
+                  ${g.role !== 'Super Admin' ? `<button type="button" class="btn-mini" style="background:#0284c7;" onclick="adminResetPass('${g.nama}')">Reset</button>` : '-'}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById('daftar-log-admin').innerHTML = res.log.map(l => `
+        <div class="list-item" style="display:block;">
+          <span style="color:#64748b; font-size:10px;">[${l.waktu}]</span> <strong>${l.nama}</strong>: ${l.aktivitas}
+        </div>
+      `).join('');
+    }
+
+    async function adminResetPass(namaTarget) {
+      const passBaru = prompt('Masukkan password baru untuk ' + namaTarget + ':');
+      if (!passBaru || passBaru.trim().length < 4) return alert('Dibatalkan atau password terlalu pendek.');
+      const res = await panggilAPI('resetPasswordGuru', {
+        adminNama: localStorage.getItem('sesi_rumah_agus_salim'),
+        namaTarget,
+        passBaru
+      });
+      alert(res.message);
+    }
+
+    function keluar() {
+      localStorage.removeItem('sesi_rumah_agus_salim');
+      localStorage.removeItem('role_rumah_agus_salim');
+      localStorage.removeItem('instansi_rumah_agus_salim');
+      localStorage.removeItem('nip_rumah_agus_salim');
+      localStorage.removeItem('menu_terkelola_rumah_agus_salim');
+      location.reload();
+    }
+
+    (function inisialisasiSesi() {
+      const sesiGuru = localStorage.getItem('sesi_rumah_agus_salim');
+      const sesiRole = localStorage.getItem('role_rumah_agus_salim');
+      const sesiInstansi = localStorage.getItem('instansi_rumah_agus_salim') || '';
+      const sesiNip = localStorage.getItem('nip_rumah_agus_salim') || '';
+      if (sesiGuru) {
+        masukKePortal(sesiGuru, sesiRole, sesiInstansi, sesiNip);
+      }
+    })();
+  </script>
+</body>
+</html>
