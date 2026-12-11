@@ -1,0 +1,27 @@
+{
+  "name": "Rumah Agus Salim — KKG H. Agus Salim Sekbin VI Kec. Bumiayu",
+  "short_name": "Rumah Agus Salim",
+  "description": "Pusat Informasi, Edukasi, Inovasi, dan Transparansi KKG H. Agus Salim Sekbin VI Kecamatan Bumiayu, Kabupaten Brebes.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e3a8a",
+  "theme_color": "#1e3a8a",
+  "lang": "id-ID",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
